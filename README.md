@@ -2,6 +2,8 @@
 
 A VB.NET Windows Forms application for detecting installed AI agents, scanning, validating, previewing, and installing Agent Skills (`SKILL.md`).
 
+![Agent Skills Manager screenshot](docs/screenshot.png)
+
 ## Install (Windows)
 
 Download the latest `AgentSkillsManager-1.0.0-x64.msi` from the [Releases page](https://github.com/radwanalhomsy/AgentSkillsManager/releases) and run it. The MSI installs to `C:\Program Files\Agent Skills Manager` with Start Menu and desktop shortcuts, and requires no separate .NET runtime (self-contained win-x64 build).
