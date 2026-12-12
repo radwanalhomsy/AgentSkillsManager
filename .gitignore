@@ -1,0 +1,14 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+publish/
+dist/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+.DS_Store

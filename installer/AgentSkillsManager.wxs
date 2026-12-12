@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Agent Skills Manager"
+           Manufacturer="Radwan Alhomsy"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="DD7FF5EF-BF1E-4DD4-8AD7-4421B21216B5"
+           Language="1033"
+           Scope="perMachine"
+           Compressed="yes">
+
+    <SummaryInformation Description="Installs Agent Skills Manager, a tool for scanning, validating, and installing agent skills."
+                        Manufacturer="Radwan Alhomsy" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon" SourceFile="$(var.PublishDir)\AgentSkillsManager.exe" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/radwanalhomsy/AgentSkillsManager" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Agent Skills Manager" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppProgramMenuFolder" Name="Agent Skills Manager" />
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="MainFeature" Title="Agent Skills Manager" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <ComponentGroup Id="AppFiles">
+      <Files Include="$(var.PublishDir)\**" Directory="INSTALLFOLDER" />
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcut" Directory="AppProgramMenuFolder" Guid="D0257049-5467-41F5-9875-EFC2758F61C7">
+      <Shortcut Id="StartMenuShortcut"
+                Name="Agent Skills Manager"
+                Description="Scan, validate, and install agent skills"
+                Target="[INSTALLFOLDER]AgentSkillsManager.exe"
+                WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="RemoveStartMenuFolder" Directory="AppProgramMenuFolder" On="uninstall" />
+      <RegistryValue Root="HKLM" Key="Software\Radwan Alhomsy\Agent Skills Manager"
+                     Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="D66831EE-6489-4224-B9DD-D00D976997F5">
+      <Shortcut Id="DesktopShortcut"
+                Name="Agent Skills Manager"
+                Description="Scan, validate, and install agent skills"
+                Target="[INSTALLFOLDER]AgentSkillsManager.exe"
+                WorkingDirectory="INSTALLFOLDER" />
+      <RegistryValue Root="HKLM" Key="Software\Radwan Alhomsy\Agent Skills Manager"
+                     Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>

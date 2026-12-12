@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>AgentSkillsManager</RootNamespace>
+    <StartupObject>AgentSkillsManager.Program</StartupObject>
+    <OptionStrict>On</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <AssemblyTitle>Agent Skills Manager</AssemblyTitle>
+    <Product>Agent Skills Manager</Product>
+    <Description>Scan, validate, preview, and install agent skills.</Description>
+    <Company>Radwan Alhomsy</Company>
+    <Authors>Radwan Alhomsy</Authors>
+    <Copyright>Copyright © 2026 Radwan Alhomsy</Copyright>
+    <Version>1.0.0</Version>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>
